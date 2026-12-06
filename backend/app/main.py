@@ -1,18 +1,9 @@
-from fastapi import Depends, FastAPI, HTTPException
-from sqlalchemy import text
-from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import Session
+from fastapi import FastAPI
 
-from app.database import get_db
+from app.routers.health import router as health_router
+from app.routers.number_pool import router as number_pool_router
 
 app = FastAPI(title="Phonebook API")
 
-
-@app.get("/health")
-def health_check(db: Session = Depends(get_db)):
-
-    try:
-        db.execute(text("SELECT 1"))
-        return {"status": "healthy", "database": "connected"}
-    except SQLAlchemyError as error:
-        raise HTTPException(status_code=503, detail="Database unavailable") from error
+app.include_router(health_router)
+app.include_router(number_pool_router)
