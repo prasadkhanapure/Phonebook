@@ -1,0 +1,12 @@
+{
+  "name": "phonebook",
+  "private": true,
+  "scripts": {
+    "dev:backend": "cd backend && python -m uvicorn app.main:app --reload",
+    "start:backend": "cd backend && python -m uvicorn app.main:app",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "db:upgrade": "cd backend && python -m alembic upgrade head",
+    "db:downgrade": "cd backend && python -m alembic downgrade -1"
+  }
+}
