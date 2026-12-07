@@ -1,7 +1,38 @@
+# Python
 .venv/
-.env
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Node.js
 node_modules/
+npm-debug.log*
+
+# Build output
 dist/
+dist-ssr/
+build/
+*.tsbuildinfo
+
+# Testing
+coverage/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
